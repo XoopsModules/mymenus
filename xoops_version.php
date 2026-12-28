@@ -25,9 +25,9 @@ $moduleDirName = basename(__DIR__);
 
 // ------------------- Informations ------------------- //
 $modversion = [
-    'version'             => 1.54,
-    'module_status'       => 'Beta 2',
-    'release_date'        => '2018/07/20', // YYYY/mm/dd
+    'version'             => '1.54.0',
+    'module_status'       => 'Final',
+    'release_date'        => '2026/12/28', // YYYY/mm/dd
     'name'                => _MI_MYMENUS_MD_NAME,
     'description'         => _MI_MYMENUS_MD_DESC,
     'author'              => 'Trabis (www.xuups.com), contributors: Mamba, Bleek, Zyspec, Luciorota',

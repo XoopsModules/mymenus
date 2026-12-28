@@ -39,20 +39,20 @@ class Updater
         $err = true;
 
         $tables_menus = [
-            'id'    => 'int(5) NOT NULL auto_increment',
+            'id'    => 'int(5) unsigned NOT NULL auto_increment',
             'title' => "varchar(255) NOT NULL default ''",
             'css'   => "varchar(255) NOT NULL default ''"
         ];
 
         $tables_links = [
-            'id'        => 'int(5) NOT NULL auto_increment',
-            'pid'       => "int(5) NOT NULL default '0'",
-            'mid'       => "int(5) NOT NULL default '0'",
-            'title'     => "varchar(150) NOT NULL default ''",
+            'id'        => 'int(5) unsigned NOT NULL auto_increment',
+            'pid'       => "int(5) unsigned NOT NULL default '0'",
+            'mid'       => "int(5) unsigned NOT NULL default '0'",
+            'title'     => "varchar(255) NOT NULL default ''",
             'alt_title' => "varchar(255) NOT NULL default ''",
-            'visible'   => "tinyint(1) NOT NULL default '0'",
+            'visible'   => "tinyint(1) unsigned NOT NULL default '1'",
             'link'      => 'varchar(255) default NULL',
-            'weight'    => "tinyint(4) NOT NULL default '0'",
+            'weight'    => "tinyint(4) unsigned NOT NULL default '0'",
             'target'    => 'varchar(10) default NULL',
             'groups'    => 'text default NULL',
             'hooks'     => 'text default NULL',
@@ -153,7 +153,7 @@ class Updater
         if (!InfoTableExists($GLOBALS['xoopsDB']->prefix($module->getInfo('dirname')) . $tablename)) {
             $sql = 'CREATE TABLE ' . $GLOBALS['xoopsDB']->prefix($module->getInfo('dirname')) . $tablename . ' (';
             foreach ($table as $s => $w) {
-                $sql .= ' ' . $s . ' ' . $w . ',';
+                $sql .= ' `' . $s . '` ' . $w . ',';
             }
             $sql .= ' PRIMARY KEY (id)); ';
             //    echo $sql;
@@ -180,10 +180,10 @@ class Updater
         } else {
             foreach ($table as $s => $w) {
                 if (!InfoColumnExists($GLOBALS['xoopsDB']->prefix($module->getInfo('dirname')) . $tablename, $s)) {
-                    $sql    = 'ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix($module->getInfo('dirname')) . $tablename . ' ADD ' . $s . ' ' . $w . ';';
+                    $sql    = 'ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix($module->getInfo('dirname')) . $tablename . ' ADD `' . $s . '` ' . $w . ';';
                     $result = $GLOBALS['xoopsDB']->queryF($sql);
                 } else {
-                    $sql    = 'ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix($module->getInfo('dirname')) . $tablename . ' CHANGE ' . $s . ' ' . $s . ' ' . $w . ';';
+                    $sql    = 'ALTER TABLE ' . $GLOBALS['xoopsDB']->prefix($module->getInfo('dirname')) . $tablename . ' CHANGE `' . $s . '` `' . $s . '` ' . $w . ';';
                     $result = $GLOBALS['xoopsDB']->queryF($sql);
                 }
             }

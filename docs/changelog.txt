@@ -1,3 +1,9 @@
+<h5>1.54.0 Final  [2026-12-28]</h5>  XOOPS 2.5.11 and 2.7.5, PHP 7.4 and 8.4. The last release of this module
+<hr>
+- can be installed on MySQL 8 and later (mamba)
+- sample data page removed (mamba)
+
+
 <h5>1.54 Beta 2  [2018-07-20]</h5>  Dev: Xoops 2.5.9, PHP 7.2.8
 <hr>
 - extracted Updater class (mamba)
